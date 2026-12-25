@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Varughese — Software Engineer</title>
+<meta name="description" content="Software engineer in Philadelphia. Network protocols, full-stack web, and empirical evaluation. MS Computer Science, Drexel University.">
+<meta property="og:title" content="Ryan Varughese — Software Engineer">
+<meta property="og:description" content="Network protocols, full-stack web, and empirical evaluation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Ryan Varughese</a>
+  <nav class="bar-links" aria-label="Elsewhere">
+    <a href="https://github.com/varugoose">GitHub</a>
+    <a href="https://linkedin.com/in/varugoose">LinkedIn</a>
+    <a href="assets/Ryan_Varughese_Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <h1>I build systems from specifications, then measure whether they actually work.</h1>
+    <p class="hero-meta">
+      MS Computer Science, Drexel University<br>
+      Front-end developer at WhollyHer<br>
+      Philadelphia, PA
+    </p>
+  </section>
+
+  <section class="work" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="section-head">Selected work</h2>
+
+    <!-- Project template: copy this <article> block, fill in meta + prose + figure. -->
+    <article class="project">
+      <div class="meta">
+        <p class="meta-role">Solo project</p>
+        <p class="meta-date">2026</p>
+        <ul class="stack">
+          <li>Python</li>
+          <li>aioquic</li>
+          <li>pytest</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://github.com/varugoose/qftp">Source</a></li>
+        </ul>
+      </div>
+
+      <div class="body">
+        <h3>QFTP — a file transfer protocol over QUIC</h3>
+        <p class="lede">A stateful, resumable file transfer protocol built from a written specification through to a working reference implementation.</p>
+
+        <p>The wire format is binary: a twelve-byte common header and thirteen message types, serialized by hand rather than handed to a library. Protocol correctness is enforced by a six-state machine with separate client and server transition tables, so an out-of-order or malformed exchange is rejected at the state layer instead of failing somewhere deeper in the stack.</p>
+
+        <p>Transport is split across a bidirectional control stream and a unidirectional data stream, with SHA-256 verification on completion and resumable downloads negotiated as a capability. The test suite covers the handshake, transfers, resumption, and the failure paths.</p>
+
+        <!-- TODO: replace with your terminal recording -->
+        <figure class="demo">
+          <img src="assets/qftp-demo.gif" alt="Terminal recording: a file transfer is interrupted and then resumes from the last verified byte offset.">
+          <figcaption>A transfer interrupted mid-stream, resuming from the negotiated offset.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <p class="meta-role">Solo project</p>
+        <p class="meta-date">2026</p>
+        <ul class="stack">
+          <li>Python</li>
+          <li>pandas</li>
+          <li>NumPy</li>
+          <li>Matplotlib</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://github.com/varugoose/differential-privacy-queries">Source</a></li>
+        </ul>
+      </div>
+
+      <div class="body">
+        <h3>Measuring the cost of privacy</h3>
+        <p class="lede">An empirical comparison of four differential privacy mechanisms on the UCI Adult Income dataset.</p>
+
+        <p>Each mechanism was implemented directly and run across a range of privacy budgets, with query error measured as a function of epsilon. The question the study answers is the practical one: how much accuracy does a given privacy guarantee actually cost, and where do the mechanisms diverge from one another.</p>
+
+        <p>The repository is set up to be re-run rather than taken on faith — documented methodology, and figures generated from the data rather than pasted in.</p>
+
+        <!-- TODO: replace with your generated figure -->
+        <figure class="demo">
+          <img src="assets/privacy-figure.png" alt="Plot of query error against epsilon for four differential privacy mechanisms.">
+          <figcaption>Query error against privacy budget, across the four mechanisms.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="section-head">About</h2>
+    <div class="prose">
+      <p>I finished my MS in Computer Science at Drexel in December 2026, and I work on the front end at WhollyHer, where I built the therapist application portal and the admin dashboard.</p>
+      <p>The work I like best sits where a system has to be correct rather than merely working — protocol state machines, access control, anything with a specification to hold it to. I am looking for a software engineering role in Philadelphia or remote.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-mail"><a href="mailto:varughese156@gmail.com">varughese156@gmail.com</a></p>
+  <p class="foot-links">
+    <a href="https://github.com/varugoose">GitHub</a>
+    <a href="https://linkedin.com/in/varugoose">LinkedIn</a>
+    <a href="assets/Ryan_Varughese_Resume.pdf">Résumé</a>
+  </p>
+</footer>
+
+</body>
+</html>

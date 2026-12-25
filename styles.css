@@ -1,0 +1,191 @@
+:root {
+  --paper: #fbfbf9;
+  --ink: #1b222a;
+  --muted: #5e6872;
+  --rule: #dcdfe1;
+  --accent: #15556e;
+  --measure: 34rem;
+  --pad: clamp(1.5rem, 5vw, 3.5rem);
+  --shell: 62rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* top bar */
+
+.bar, .hero, .work, .about, .foot { max-width: var(--shell); margin-inline: auto; }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.5rem var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar-name {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bar-links { display: flex; gap: 1.25rem; }
+
+.bar-links a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.bar-links a:hover { color: var(--accent); }
+
+/* hero */
+
+.hero { padding: clamp(3.5rem, 11vw, 7rem) var(--pad) clamp(3rem, 8vw, 5rem); }
+
+.hero h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(2.1rem, 5.4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.hero-meta {
+  margin: 2.5rem 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+/* sections */
+
+.section-head {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--accent);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.work, .about { padding: 0 var(--pad) clamp(3rem, 7vw, 5rem); }
+
+/* projects */
+
+.project {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 3.5rem;
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project:last-child { border-bottom: 0; }
+
+.meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.meta p { margin: 0; }
+.meta-date { color: var(--ink); }
+
+.meta ul { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.meta .links { margin-top: 1.4rem; }
+.meta .links a { text-decoration: none; }
+.meta .links a:hover { text-decoration: underline; }
+
+.body { max-width: var(--measure); }
+
+.body h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -0.008em;
+}
+
+.lede {
+  margin: 0.9rem 0 0;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.body p + p { margin: 1.15rem 0 0; }
+
+.demo { margin: 2.25rem 0 0; }
+
+.demo img { border: 1px solid var(--rule); }
+
+.demo figcaption {
+  margin-top: 0.75rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* about */
+
+.prose { max-width: var(--measure); padding-top: 2rem; }
+.prose p { margin: 0; }
+.prose p + p { margin-top: 1.15rem; }
+
+/* footer */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  padding: 2rem var(--pad) 3.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+}
+
+.foot p { margin: 0; }
+.foot-links { display: flex; gap: 1.25rem; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .project { grid-template-columns: 1fr; gap: 0; }
+  .meta { padding-bottom: 1.75rem; }
+  .meta ul, .meta .links { margin-top: 0.9rem; }
+  .hero h1 { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
