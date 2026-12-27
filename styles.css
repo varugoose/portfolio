@@ -155,6 +155,28 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--muted);
 }
 
+/* capabilities */
+
+.capabilities { padding-top: 2rem; max-width: 46rem; }
+
+.capabilities p {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 3.5rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.9375rem;
+}
+
+.capabilities span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .capabilities p { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+
 /* about */
 
 .prose { max-width: var(--measure); padding-top: 2rem; }
