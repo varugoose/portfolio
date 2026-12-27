@@ -1,9 +1,9 @@
 :root {
-  --paper: #fbfbf9;
+  --paper: #f0f1ef;
   --ink: #1b222a;
   --muted: #5e6872;
-  --rule: #dcdfe1;
-  --accent: #15556e;
+  --rule: #d4d7d3;
+  --accent: #b3261e;
   --measure: 34rem;
   color-scheme: light;
   --pad: clamp(1.5rem, 5vw, 3.5rem);
