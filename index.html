@@ -25,10 +25,16 @@
     "addressRegion": "PA",
     "addressCountry": "US"
   },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Drexel University"
-  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Drexel University"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "SUNY Old Westbury"
+    }
+  ],
   "sameAs": [
     "https://github.com/varugoose",
     "https://linkedin.com/in/varugoose"
@@ -45,6 +51,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -54,6 +63,7 @@
     <a href="https://github.com/varugoose">GitHub</a>
     <a href="https://linkedin.com/in/varugoose">LinkedIn</a>
     <a href="assets/Ryan_Varughese_Resume.pdf">Résumé</a>
+    <button class="theme-toggle" type="button">Dark</button>
   </nav>
 </header>
 
@@ -64,21 +74,21 @@
     <p class="hero-meta">
       MS Computer Science, Drexel University, 2026<br>
       Front-end developer at WhollyHer<br>
-      Staten Island, NY
+      Philadelphia, PA
     </p>
   </section>
 
   <section class="about" aria-labelledby="about-heading">
-    <h2 id="about-heading" class="section-head">About</h2>
+    <h2 id="about-heading" class="section-head">About Me</h2>
     <div class="prose">
-      <p>I finished my MS in Computer Science at Drexel in December 2026, and I work on the front end at WhollyHer, where I built the therapist application portal and the admin dashboard.</p>
+      <p>I finished my MS in Computer Science at Drexel in December 2026, following a BS in Computer and Information Science from SUNY Old Westbury. I work on the front end at WhollyHer, where I built the therapist application portal and the admin dashboard.</p>
       <p>The work I like best sits where a system has to be correct rather than merely working — protocol state machines, access control, anything with a specification to hold it to. I am looking for a software engineering role in Philadelphia or remote.</p>
       <p>If any of this is the kind of work your team does, write to me at <a href="mailto:varughese156@gmail.com">varughese156@gmail.com</a>. My résumé is <a href="assets/Ryan_Varughese_Resume.pdf">here</a>.</p>
     </div>
   </section>
 
   <section class="work" aria-labelledby="skills-heading">
-    <h2 id="skills-heading" class="section-head">Capabilities</h2>
+    <h2 id="skills-heading" class="section-head">Skills</h2>
     <div class="capabilities">
       <p><span>Languages</span> Python, TypeScript, JavaScript, Java, SQL</p>
       <p><span>Backend</span> Node.js, Express, REST API design, MongoDB, JWT authentication</p>
@@ -106,7 +116,7 @@
       </div>
 
       <div class="body">
-        <h3>QFTP — a file transfer protocol over QUIC</h3>
+        <h3>QFTP - a file transfer protocol over QUIC</h3>
         <p class="lede">A stateful, resumable file transfer protocol built from a written specification through to a working reference implementation.</p>
 
         <p>The wire format is binary: a twelve-byte common header and thirteen message types, serialized by hand rather than handed to a library. Protocol correctness is enforced by a six-state machine with separate client and server transition tables, so an out-of-order or malformed exchange is rejected at the state layer instead of failing somewhere deeper in the stack.</p>
@@ -160,6 +170,29 @@
     <a href="assets/Ryan_Varughese_Resume.pdf">Résumé</a>
   </p>
 </footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.querySelector('.theme-toggle');
+  function current() {
+    return root.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function sync() {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+  }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
 
 </body>
 </html>

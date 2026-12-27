@@ -5,8 +5,29 @@
   --rule: #dcdfe1;
   --accent: #15556e;
   --measure: 34rem;
+  color-scheme: light;
   --pad: clamp(1.5rem, 5vw, 3.5rem);
   --shell: 62rem;
+}
+
+:root[data-theme="dark"] {
+  --paper: #151a1f;
+  --ink: #e6e4df;
+  --muted: #99a3ad;
+  --rule: #2b333b;
+  --accent: #7fbcd6;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151a1f;
+    --ink: #e6e4df;
+    --muted: #99a3ad;
+    --rule: #2b333b;
+    --accent: #7fbcd6;
+    color-scheme: dark;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -62,6 +83,18 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .bar-links a:hover { color: var(--accent); }
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.theme-toggle:hover { color: var(--accent); }
 
 /* hero */
 
